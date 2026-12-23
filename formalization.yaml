@@ -1,0 +1,55 @@
+version: v0.4
+project:
+  name: "JSP-000613: Second-Largest Component of a Binomial Random Graph (Erdős #745)"
+  description: "Self-contained, pure-Mathlib Lean 4 formalization of Erdős Problem #745 (JSP-000613; Komlós–Sulyok–Szemerédi 1980, Aldous 1997, Nachmias–Peres 2010): proves all three theorems of FormalConjectures/ErdosProblems/745.lean in pure Mathlib — in G(n, 1/n), the second-largest component has order Θ(n^(2/3)) in probability; for fixed λ > 1, every A > (λ - 1 - log λ)^(-1) gives L₂ ≤ A log n w.h.p.; and for every fixed λ > 0 with λ ≠ 1, L₂ / log n → (λ - 1 - log λ)^(-1) in probability. Proved via Pitman's double-counting proof of Cayley's formula, isolated-tree second-moment lower bounds, finite stopped-BFS martingale bounds (Nachmias–Peres 2010), and p₂ = n^(-3/2) sprinkling."
+  authors:
+  - haoruilee
+  responsible_maintainers:
+  - haoruilee
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.CO
+  - math.PR
+  msc2020:
+  - 05C80
+  - 60C05
+  - 68V20
+sources:
+- title: "Second largest component in a random graph"
+  authors:
+  - J. Komlós
+  - M. Sulyok
+  - E. Szemerédi
+  type: paper
+  location: "https://www.erdosproblems.com/745"
+  relationship: formalizes
+  note: "Studia Sci. Math. Hungar. 15 (1980), 391–395; Erdős Problem '#745'."
+- title: "The critical random graph, with martingales"
+  authors:
+  - A. Nachmias
+  - Y. Peres
+  type: paper
+  location: "https://arxiv.org/abs/0706.3422"
+  relationship: background
+  note: "Israel J. Math. 176 (2010), 29–41; finite stopped-BFS martingale proof method."
+status:
+  scope: "Complete unconditional pure-Mathlib proof of Erdos745.erdos_745, Erdos745.erdos_745.variants.supercritical, and Erdos745.erdos_745.variants.noncritical_asymptotic."
+  toolchain: leanprover/lean4:v4.36.0
+  target_theorems:
+  - Erdos745.erdos_745
+  - Erdos745.erdos_745.variants.supercritical
+  - Erdos745.erdos_745.variants.noncritical_asymptotic
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: AI coding agents under human direction and independent verification
+    prompting_notes: "Directed, reviewed, and verified by @haoruilee; clean-room pure-Mathlib v4.36.0 proof with zero sorry, zero custom axioms, and zero native_decide."
+review:
+  status: "Pre-submission verification in progress; independent maintainer review pending."
