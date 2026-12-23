@@ -1,11 +1,16 @@
 {
-  "challenge_file": "Challenge.lean",
-  "solution_file": "Solution.lean",
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
   "theorem_names": [
     "Erdos745.erdos_745",
     "Erdos745.erdos_745.variants.supercritical",
     "Erdos745.erdos_745.variants.noncritical_asymptotic"
   ],
   "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
   "enable_nanoda": true
 }
