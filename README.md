@@ -42,9 +42,13 @@ lake build JSP000613 Challenge Solution verification.SemanticBridge
 lake env lean --trust=0 -DwarningAsError=true JSP000613.lean Solution.lean verification/SemanticBridge.lean
 ```
 
-*(Note: post-Commit-A updates on `main` add only documentation, verification reports, the CI workflow, and the Palomar `comparator.json` key update from `challenge_file`/`solution_file` to `challenge_module`/`solution_module` + `permitted_axioms` required by `PalomarSubmission/scripts/verify_submission.py`. Every `.lean` file, `lakefile.toml`, `lake-manifest.json`, `lean-toolchain`, and `formalization.yaml` remains bit-for-bit identical to immutable Proof Commit A `887307161fccde4ea637fcacf87e3031c484a2e2`.)*
+*(Note: post-Commit-A updates on `main` modify only documentation, verification reports, the CI workflow, `formalization.yaml` metadata, and the Palomar `comparator.json` key update from `challenge_file`/`solution_file` to `challenge_module`/`solution_module` + `permitted_axioms` required by `PalomarSubmission/scripts/verify_submission.py`. Every `.lean` file, `lakefile.toml`, `lake-manifest.json`, and `lean-toolchain` remains bit-for-bit identical to immutable Proof Commit A `887307161fccde4ea637fcacf87e3031c484a2e2`.)*
 
-All 6 target and bridge declarations depend strictly on `[propext, Classical.choice, Quot.sound]`, passed `audit.py` (`standard_axioms_only`, `inputs_stable: true`), `leanchecker` (7/7 non-Challenge leaf modules), `con-ron --verified --jobs=8` (`45,027` declarations, `10.84s`), and `nanoda_bin 0.4.17` (`46,998` declarations with no typechecker errors, `13.26s`).
+### Verification & Review Status
+
+- **Automated checks (completed on Commit A `887307161fccde4ea637fcacf87e3031c484a2e2`):** GitHub Actions CI run [`51301510702`](https://github.com/haoruilee/jsp-000613-lean/actions/runs/51301510702) (`success`), `audit.py` (`standard_axioms_only`, `inputs_stable: true`), `8/8` `lake env lean --trust=0 -DwarningAsError=true`, `12/12` strict `Expr` equality, `6/6` target/bridge `#print axioms` strictly `[propext, Classical.choice, Quot.sound]`, `7/7` non-Challenge leaf `leanchecker` *(umbrella `JSP000613` hits container stack-limit SIGSEGV as documented in [`verification/lean-verify-report.md`](verification/lean-verify-report.md))*, `con-ron --verified --jobs=8` (`45,027` declarations, `10.84s`), and `nanoda_bin 0.4.17` (`46,998` declarations with no typechecker errors, `13.26s`).
+- **Maintainer review (`@haoruilee`):** reviewed statement parity against `FormalConjectures/ErdosProblems/745.lean`, transitive axiom/hygiene outputs, and build/CI logs.
+- **External review:** independent human/external maintainer review is pending.
 
 ## Attribution
 

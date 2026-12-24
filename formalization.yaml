@@ -24,17 +24,28 @@ sources:
   type: paper
   location: "https://www.erdosproblems.com/745"
   relationship: formalizes
-  note: "Studia Sci. Math. Hungar. 15 (1980), 391–395; Erdős Problem '#745'."
+  note: "Studia Sci. Math. Hungar. 15 (1980), 391–395; Erdős Problem '#745'. Background and target statement for the critical window result Erdos745.erdos_745 (L₂ = Θ(n^(2/3)) in probability at p = 1/n); our noncritical results (Erdos745.erdos_745.variants.supercritical and Erdos745.erdos_745.variants.noncritical_asymptotic) are proved directly in JSP000613/Noncritical.lean via the rate function λ - 1 - log λ, spanning-tree/quotient-graph bounds, and p₂ = n^(-3/2) sprinkling."
+- title: "Brownian excursions, critical random graphs and the multiplicative coalescent"
+  authors:
+  - D. Aldous
+  type: paper
+  location: "https://doi.org/10.1214/aop/1024404421"
+  relationship: background
+  note: "The Annals of Probability 25(2) (1997), 812–854. Cited as mathematical background for the critical window scaling (p = 1/n, component sizes of order n^(2/3)) in Erdos745.erdos_745; the Brownian excursion convergence theorem itself is not formalized here."
 - title: "The critical random graph, with martingales"
   authors:
   - A. Nachmias
   - Y. Peres
   type: paper
   location: "https://arxiv.org/abs/0706.3422"
-  relationship: background
-  note: "Israel J. Math. 176 (2010), 29–41; finite stopped-BFS martingale proof method."
+  relationship: adapts
+  note: "Israel J. Math. 176 (2010), 29–41. Adapted in JSP000613/CriticalUpper.lean (finite stopped-BFS martingale bounds) to prove the critical upper bound L₂ ≤ C n^(2/3) in Erdos745.erdos_745; paired with Pitman/Cayley isolated-tree second-moment lower bounds (JSP000613/TreeCount.lean, JSP000613/CriticalLower.lean) and direct noncritical arguments (JSP000613/Noncritical.lean) for Erdos745.erdos_745.variants.supercritical and Erdos745.erdos_745.variants.noncritical_asymptotic."
+related_formalizations:
+- id: "https://github.com/google-deepmind/formal-conjectures"
+  relationship: "matches problem definitions and theorem statements"
+  note: "Verbatim match to FormalConjectures/ErdosProblems/745.lean (Apache-2.0) across all 9 definitions (criticalEdgeProbability, criticalRandomGraph, componentOrders, rankedComponentOrders, secondLargestComponentOrder, criticalProbability, edgeProbability, randomGraph, probability) and all 3 theorem statements (Erdos745.erdos_745, Erdos745.erdos_745.variants.supercritical, Erdos745.erdos_745.variants.noncritical_asymptotic). All Lean proofs in JSP000613/ were developed clean-room using pure Mathlib v4.36.0; no proofs were copied from Formal Conjectures or any other Lean repository."
 status:
-  scope: "Complete unconditional pure-Mathlib proof of Erdos745.erdos_745, Erdos745.erdos_745.variants.supercritical, and Erdos745.erdos_745.variants.noncritical_asymptotic."
+  scope: "Complete unconditional pure-Mathlib proof of Erdos745.erdos_745 (critical window), Erdos745.erdos_745.variants.supercritical (supercritical upper bound), and Erdos745.erdos_745.variants.noncritical_asymptotic (two-sided noncritical limit)."
   toolchain: leanprover/lean4:v4.36.0
   target_theorems:
   - Erdos745.erdos_745
@@ -49,7 +60,7 @@ status:
 automation:
   methods:
   - method: agent
-    framework: AI coding agents under human direction and independent verification
-    prompting_notes: "Directed, reviewed, and verified by @haoruilee; clean-room pure-Mathlib v4.36.0 proof with zero sorry, zero custom axioms, and zero native_decide."
+    framework: "AI coding agents (including Gemini coding agents) under human direction"
+    prompting_notes: "AI coding agents drafted, formalized, and debugged the clean-room pure-Mathlib v4.36.0 Lean 4 proofs and module structure (Model, TreeCount, CriticalLower, CriticalUpper, Noncritical), prepared verification scripts and documentation, and executed automated checks (lake build, --trust=0 -DwarningAsError=true, audit.py, per-leaf leanchecker, and 3-kernel replay). Maintainer @haoruilee directed problem selection and workflow, reviewed statement parity against FormalConjectures/ErdosProblems/745.lean, checked the transitive axiom and hygiene outputs, and verified build/CI results. Zero sorry, zero custom axioms, and zero native_decide."
 review:
-  status: "Pre-submission verification in progress; independent maintainer review pending."
+  status: "Automated verification completed on immutable Proof Commit A 887307161fccde4ea637fcacf87e3031c484a2e2 (GitHub Actions CI run 51301510702, audit.py standard_axioms_only / inputs_stable: true, 8/8 --trust=0 -DwarningAsError=true, 7/7 non-Challenge leaf leanchecker, 12/12 strict Expr equality, con-ron --verified 45,027 decls, nanoda_bin 0.4.17 46,998 decls; umbrella JSP000613 leanchecker hits container stack-limit SIGSEGV as documented in verification/lean-verify-report.md). Maintainer @haoruilee reviewed statement parity against FormalConjectures/ErdosProblems/745.lean, transitive axiom outputs, and build/CI logs. Independent external human/maintainer review is pending."
